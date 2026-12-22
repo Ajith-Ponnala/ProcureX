@@ -7,6 +7,7 @@ import LandingPage from "../pages/public/LandingPage";
 import LoginPage from "../pages/public/LoginPage";
 import OrganizationRegisterPage from "../pages/public/OrganizationRegisterPage";
 import SupplierRegisterPage from "../pages/public/SupplierRegisterPage";
+import AcceptInvitationPage from "../pages/public/AcceptInvitationPage";
 
 function AppRoutes() {
     return (
@@ -48,6 +49,10 @@ function AppRoutes() {
                 <Route
                     path="register/supplier"
                     element={<SupplierRegisterPage />}
+                />
+                <Route
+                    path="invite/accept"
+                    element={<AcceptInvitationPage />}
                 />
             </Route>
         </Routes>

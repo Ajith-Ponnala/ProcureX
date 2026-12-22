@@ -1,0 +1,18 @@
+
+export const ROLES = {
+    ORG_ADMIN: 'ORG_ADMIN',
+    EMPLOYEE: 'EMPLOYEE',
+    DEPARTMENT_MANAGER: 'DEPARTMENT_MANAGER',
+    PROCUREMENT_OFFICER: 'PROCUREMENT_OFFICER',
+    SUPPLIER: 'SUPPLIER',
+    FINANCE_OFFICER: 'FINANCE_OFFICER',
+}
+
+export const ROLE_LABELS = {
+    [ROLES.ORG_ADMIN]: 'Organization Admin',
+    [ROLES.EMPLOYEE]: 'Employee',
+    [ROLES.DEPARTMENT_MANAGER]: 'Department Manager',
+    [ROLES.PROCUREMENT_OFFICER]: 'Procurement Officer',
+    [ROLES.SUPPLIER]: 'Supplier',
+    [ROLES.FINANCE_OFFICER]: 'Finance Officer',
+}
