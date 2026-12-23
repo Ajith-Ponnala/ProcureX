@@ -14,6 +14,8 @@ import ResetPasswordPage from "../pages/public/ResetPasswordPage";
 
 import AuthTestPage from "../pages/AuthTestPage";
 
+import WorkspaceSelectionPage from "../pages/WorkspaceSelectionPage";
+
 function AppRoutes() {
     return (
         <Routes>
@@ -66,6 +68,10 @@ function AppRoutes() {
 
                 <Route path="reset-password" element={<ResetPasswordPage />} />
             </Route>
+            <Route
+                path="/select-workspace"
+                element={<WorkspaceSelectionPage />}
+            />
             <Route path="/auth-test" element={<AuthTestPage />} />
         </Routes>
     );

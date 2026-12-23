@@ -24,10 +24,12 @@ export const mockUsers = [
         ],
     },
 
+    
     {
         id: 'user_002',
         fullName: 'Demo Employee',
         email: 'employee@example.com',
+
         memberships: [
             {
                 id: 'mem_002',
@@ -35,8 +37,22 @@ export const mockUsers = [
                 role: ROLES.EMPLOYEE,
                 department: 'Information Technology',
             },
+
+            {
+                id: 'mem_007',
+
+                organization: {
+                    id: 'org_002',
+                    name: 'XYZ University',
+                    type: 'EDUCATIONAL_INSTITUTION',
+                },
+
+                role: ROLES.DEPARTMENT_MANAGER,
+                department: 'Administration',
+            },
         ],
     },
+
 
     {
         id: 'user_003',

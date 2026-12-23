@@ -12,6 +12,8 @@ import Button from "../../components/ui/Button";
 import { useAuth } from "../../hooks/useAuth";
 import { loginSchema } from "../../features/auth/validation/loginSchema";
 
+import { getAvailableWorkspaces } from "../../utils/workspaceUtils";
+
 function LoginPage() {
     const navigate = useNavigate();
     const { login } = useAuth();
@@ -35,11 +37,20 @@ function LoginPage() {
         setLoginError("");
 
         try {
-            await login(data);
+            const authenticatedUser = await login(data);
 
-            navigate("/auth-test", {
-                replace: true,
-            });
+            const availableWorkspaces =
+                getAvailableWorkspaces(authenticatedUser);
+
+            if (availableWorkspaces.length === 1) {
+                navigate("/auth-test", {
+                    replace: true,
+                });
+            } else {
+                navigate("/select-workspace", {
+                    replace: true,
+                });
+            }
         } catch {
             setLoginError("Invalid email or password");
         }

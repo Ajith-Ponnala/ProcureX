@@ -1,15 +1,21 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { UserRound, LogOut } from "lucide-react";
-
+import { UserRound, LogOut, ArrowLeftRight, Building2 } from "lucide-react";
 import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 import { ROLE_LABELS } from "../constants/roles";
-
+import { DASHBOARD_PATHS } from "../constants/dashboardPaths";
 function AuthTestPage() {
     const navigate = useNavigate();
 
-    const { user, isAuthenticated, logout } = useAuth();
+    const {
+        user,
+        isAuthenticated,
+        activeWorkspace,
+        workspaces,
+        clearWorkspace,
+        logout,
+    } = useAuth();
 
     const [isLoggingOut, setIsLoggingOut] = useState(false);
     const [logoutError, setLogoutError] = useState("");
@@ -30,11 +36,17 @@ function AuthTestPage() {
             setIsLoggingOut(false);
         }
     }
+    function handleSwitchWorkspace() {
+        clearWorkspace();
 
+        navigate("/select-workspace");
+    }
     if (!isAuthenticated) {
         return <Navigate to="/login" replace />;
     }
-
+    if (!activeWorkspace) {
+        return <Navigate to="/select-workspace" replace />;
+    }
     return (
         <main className="min-h-screen bg-background px-6 py-16">
             <div className="mx-auto max-w-3xl">
@@ -60,6 +72,59 @@ function AuthTestPage() {
                     <p className="mt-6 rounded-lg bg-green-50 p-4 text-sm text-green-700">
                         Mock authentication successful.
                     </p>
+
+                    <div className="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-5">
+                        <div className="flex items-center gap-3">
+                            <Building2
+                                size={24}
+                                className="text-primary"
+                                aria-hidden="true"
+                            />
+
+                            <h2 className="font-semibold text-secondary">
+                                Active workspace
+                            </h2>
+                        </div>
+
+                        <p className="mt-4 text-lg font-bold text-secondary">
+                            {activeWorkspace.name}
+                        </p>
+
+                        <p className="mt-1 text-sm font-medium text-primary">
+                            {ROLE_LABELS[activeWorkspace.role]}
+                        </p>
+
+                        {activeWorkspace.department && (
+                            <p className="mt-1 text-sm text-muted">
+                                {activeWorkspace.department}
+                            </p>
+                        )}
+
+                        <div className="mt-4 border-t border-blue-200 pt-4">
+                            <p className="text-xs text-muted">
+                                Future dashboard destination
+                            </p>
+
+                            <p className="mt-1 break-all font-mono text-sm text-secondary">
+                                {DASHBOARD_PATHS[activeWorkspace.role]}
+                            </p>
+                        </div>
+
+                        {workspaces.length > 1 && (
+                            <div className="mt-5">
+                                <Button
+                                    variant="secondary"
+                                    onClick={handleSwitchWorkspace}
+                                >
+                                    <ArrowLeftRight
+                                        size={18}
+                                        aria-hidden="true"
+                                    />
+                                    Switch workspace
+                                </Button>
+                            </div>
+                        )}
+                    </div>
 
                     <h2 className="mt-8 text-lg font-semibold">
                         Organization memberships
