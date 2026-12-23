@@ -1,33 +1,48 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight } from "lucide-react";
+
+import { ArrowRight, LoaderCircle } from "lucide-react";
 
 import Input from "../../components/ui/Input";
 import PasswordInput from "../../components/ui/PasswordInput";
 import Button from "../../components/ui/Button";
+
+import { useAuth } from "../../hooks/useAuth";
 import { loginSchema } from "../../features/auth/validation/loginSchema";
 
 function LoginPage() {
-    const [message, setMessage] = useState("");
+    const navigate = useNavigate();
+    const { login } = useAuth();
+
+    const [loginError, setLoginError] = useState("");
 
     const {
         register,
         handleSubmit,
-        formState: { errors },
+        formState: { errors, isSubmitting },
     } = useForm({
         resolver: zodResolver(loginSchema),
+
         defaultValues: {
             email: "",
             password: "",
         },
     });
 
-    function onSubmit() {
-        setMessage(
-            "Form validated successfully. Authentication is not connected yet.",
-        );
+    async function onSubmit(data) {
+        setLoginError("");
+
+        try {
+            await login(data);
+
+            navigate("/auth-test", {
+                replace: true,
+            });
+        } catch {
+            setLoginError("Invalid email or password");
+        }
     }
 
     return (
@@ -40,7 +55,7 @@ function LoginPage() {
 
             <form
                 onSubmit={handleSubmit(onSubmit)}
-                onChange={() => setMessage("")}
+                onChange={() => setLoginError("")}
                 className="mt-8 space-y-5"
                 noValidate
             >
@@ -50,6 +65,7 @@ function LoginPage() {
                     type="email"
                     placeholder="you@company.com"
                     autoComplete="email"
+                    disabled={isSubmitting}
                     error={errors.email?.message}
                     {...register("email")}
                 />
@@ -59,23 +75,50 @@ function LoginPage() {
                     label="Password"
                     placeholder="Enter your password"
                     autoComplete="current-password"
+                    disabled={isSubmitting}
                     error={errors.password?.message}
                     {...register("password")}
                 />
 
-                <Button type="submit" className="w-full">
-                    Sign in
-                    <ArrowRight size={18} aria-hidden="true" />
-                </Button>
-
-                {message && (
-                    <p
-                        role="status"
-                        className="rounded-lg bg-green-50 p-3 text-sm text-green-700"
+                <div className="flex justify-end">
+                    <Link
+                        to="/forgot-password"
+                        className="text-sm font-medium text-primary hover:underline"
                     >
-                        {message}
+                        Forgot password?
+                    </Link>
+                </div>
+
+                {loginError && (
+                    <p
+                        role="alert"
+                        className="rounded-lg bg-red-50 p-3 text-sm text-red-700"
+                    >
+                        {loginError}
                     </p>
                 )}
+
+                <Button
+                    type="submit"
+                    className="w-full"
+                    disabled={isSubmitting}
+                >
+                    {isSubmitting ? (
+                        <>
+                            <LoaderCircle
+                                size={18}
+                                className="animate-spin"
+                                aria-hidden="true"
+                            />
+                            Signing in...
+                        </>
+                    ) : (
+                        <>
+                            Sign in
+                            <ArrowRight size={18} aria-hidden="true" />
+                        </>
+                    )}
+                </Button>
             </form>
 
             <div className="mt-8 border-t border-border pt-6 text-center">

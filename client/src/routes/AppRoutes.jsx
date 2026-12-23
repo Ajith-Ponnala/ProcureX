@@ -9,6 +9,11 @@ import OrganizationRegisterPage from "../pages/public/OrganizationRegisterPage";
 import SupplierRegisterPage from "../pages/public/SupplierRegisterPage";
 import AcceptInvitationPage from "../pages/public/AcceptInvitationPage";
 
+import ForgotPasswordPage from "../pages/public/ForgotPasswordPage";
+import ResetPasswordPage from "../pages/public/ResetPasswordPage";
+
+import AuthTestPage from "../pages/AuthTestPage";
+
 function AppRoutes() {
     return (
         <Routes>
@@ -54,7 +59,14 @@ function AppRoutes() {
                     path="invite/accept"
                     element={<AcceptInvitationPage />}
                 />
+                <Route
+                    path="forgot-password"
+                    element={<ForgotPasswordPage />}
+                />
+
+                <Route path="reset-password" element={<ResetPasswordPage />} />
             </Route>
+            <Route path="/auth-test" element={<AuthTestPage />} />
         </Routes>
     );
 }
